@@ -1,0 +1,30 @@
+"""Fold-local, feature-allowlisted transforms."""
+
+from collections.abc import Sequence
+
+from sklearn.compose import ColumnTransformer
+from sklearn.impute import SimpleImputer
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import OneHotEncoder
+
+from .sources import RELEASES, DatasetName
+
+
+def make_preprocessor(name: DatasetName) -> ColumnTransformer:
+    """Return an unfitted transformer so callers can fit inside each training fold."""
+    release = RELEASES[name]
+    return make_feature_preprocessor(release.numeric, release.categorical)
+
+
+def make_feature_preprocessor(numeric: Sequence[str], categorical: Sequence[str]) -> ColumnTransformer:
+    """Build the shared transform from a pretreatment feature schema."""
+    transformations = [
+        ("numeric", SimpleImputer(strategy="median", keep_empty_features=True), list(numeric)),
+    ]
+    if categorical:
+        category = make_pipeline(
+            SimpleImputer(strategy="constant", fill_value="__missing__", keep_empty_features=True),
+            OneHotEncoder(handle_unknown="ignore", sparse_output=False),
+        )
+        transformations.append(("categorical", category, list(categorical)))
+    return ColumnTransformer(transformations, remainder="drop")
