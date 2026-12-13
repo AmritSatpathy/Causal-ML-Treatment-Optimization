@@ -12,7 +12,8 @@ from .types import BinaryArray, FloatArray, ObservedData
 
 Assignment = Literal["randomized", "observational"]
 OutcomeKind = Literal["continuous", "binary"]
-EffectShape = Literal["constant", "linear", "nonlinear", "sparse"]
+EffectShape = Literal["constant", "linear", "nonlinear", "sparse", "rare_high"]
+HIGH_BENEFIT_THRESHOLD = 0.7
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,8 +44,8 @@ class SyntheticConfig:
             raise ValueError("assignment must be randomized or observational")
         if self.outcome not in ("continuous", "binary"):
             raise ValueError("outcome must be continuous or binary")
-        if self.effect not in ("constant", "linear", "nonlinear", "sparse"):
-            raise ValueError("effect must be constant, linear, nonlinear, or sparse")
+        if self.effect not in ("constant", "linear", "nonlinear", "sparse", "rare_high"):
+            raise ValueError("effect must be constant, linear, nonlinear, sparse, or rare_high")
         for name in (
             "effect_scale", "outcome_intercept", "treatment_logit_intercept",
             "noise_std", "observed_confounding", "hidden_confounding",
@@ -92,9 +93,12 @@ def _effect_shape(
         return np.ones_like(x0)
     if effect == "linear":
         return 0.6 * x0 + 0.4 * x1
-    if effect == "nonlinear":
-        return 0.55 * np.sin(np.pi * x0) + 0.30 * x1 * x2 + 0.15 * (group - 1)
-    return (group == 2) * (x2 > 0.5) * x0
+    if effect == "sparse":
+        return (group == 2) * (x2 > 0.5) * x0
+    nonlinear = 0.55 * np.sin(np.pi * x0) + 0.30 * x1 * x2 + 0.15 * (group - 1)
+    if effect == "rare_high":
+        return np.where((group == 2) & (x1 > HIGH_BENEFIT_THRESHOLD), 1.0, 0.4 * nonlinear)
+    return nonlinear
 
 
 def generate_synthetic(config: SyntheticConfig) -> SyntheticSample:

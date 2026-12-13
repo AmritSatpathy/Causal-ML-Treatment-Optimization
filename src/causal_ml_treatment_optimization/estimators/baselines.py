@@ -5,6 +5,7 @@ from decimal import Decimal
 from hashlib import sha256
 
 import numpy as np
+import pandas as pd
 from numpy.typing import NDArray
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, log_loss, mean_absolute_error, roc_auc_score, root_mean_squared_error
@@ -12,7 +13,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-from ..data.preprocessing import make_feature_preprocessor
+from ..data.preprocessing import make_frame_preprocessor
 from ..data.types import BinaryArray, FloatArray, ObservedData
 from ..diagnostics.balance import BalanceRow, Overlap, covariate_balance, inverse_probability_weights, overlap
 from ..diagnostics.effects import (
@@ -25,7 +26,9 @@ from ..diagnostics.effects import (
     validate_confidence,
     validate_outcomes,
 )
-from .outcome import BOOSTING_SETTINGS, FOREST_SETTINGS, LOGISTIC_SETTINGS, RIDGE_SETTINGS, fit_response_models
+from .outcome import (
+    BOOSTING_SETTINGS, FOREST_SETTINGS, LOGISTIC_SETTINGS, RIDGE_SETTINGS, ArmPredictions, fit_response_models,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,6 +120,57 @@ def prediction_metrics(outcome: FloatArray, predicted: FloatArray, *, binary: bo
     }
 
 
+def _fit_baseline_models(
+    training: ObservedData, features: pd.DataFrame, assignment: BinaryArray, outcome: FloatArray,
+    *, binary: bool, model_seed: int, threads: int, evaluation_probability: float | None,
+) -> tuple[dict[str, ArmPredictions], FloatArray, FloatArray, str]:
+    if (
+        len(training.features) != len(assignment) or not training.features.columns.equals(features.columns)
+        or not training.features.columns.is_unique or not len(training.features.columns)
+    ):
+        raise ValueError("Training and scoring features must have the same unique columns and match assignment")
+    transformer = make_frame_preprocessor(training.features)
+    with threadpool_limits(limits=threads):
+        train_x = transformer.fit_transform(training.features)
+        test_x = transformer.transform(features)
+        train_e, test_e, source = _propensities(
+            train_x, assignment, test_x,
+            train_probability=training.randomized_propensity, test_probability=evaluation_probability,
+        )
+        predicted = fit_response_models(
+            train_x, assignment, outcome, test_x, binary=binary, seed=model_seed, threads=threads,
+        )
+    return predicted, train_e, test_e, source
+
+
+def _training_ate(
+    assignment: BinaryArray, outcome: FloatArray, weights: FloatArray, *,
+    known: bool, binary: bool, confidence: float,
+) -> float:
+    if known:
+        return float(outcome[assignment == 1].mean() - outcome[assignment == 0].mean())
+    return hajek_ate(assignment, outcome, weights, binary=binary, confidence=confidence).value
+
+
+def fit_baseline_scores(
+    training: ObservedData, features: pd.DataFrame, *, binary: bool, config: BaselineConfig,
+) -> tuple[dict[str, ArmPredictions], float]:
+    """Reuse conventional response fits and training ATE for scoring covariates only."""
+    assignment = validate_assignment(training.treatment)
+    outcome = validate_outcomes(training.outcome, len(assignment), binary=binary)
+    model_stream = np.random.SeedSequence([config.seed, 1]).spawn(2)[0]
+    model_seed = int(model_stream.generate_state(1)[0] % (2**31 - 1))
+    predicted, train_e, _, source = _fit_baseline_models(
+        training, features, assignment, outcome, binary=binary, model_seed=model_seed,
+        threads=config.threads, evaluation_probability=training.randomized_propensity,
+    )
+    known = source == "known_randomization"
+    weights = inverse_probability_weights(assignment, train_e, clip=None if known else config.propensity_clip)
+    return predicted, _training_ate(
+        assignment, outcome, weights, known=known, binary=binary, confidence=config.confidence,
+    )
+
+
 def _rank(scores: FloatArray, tie_order: NDArray[np.int64]) -> NDArray[np.int64]:
     return np.lexsort((tie_order, -scores))
 
@@ -158,35 +212,21 @@ def compare_baselines(
     t_test = validate_assignment(test.treatment)
     y_train = validate_outcomes(training.outcome, len(t_train), binary=binary)
     y_test = validate_outcomes(test.outcome, len(t_test), binary=binary)
-    if (
-        len(training.features) != len(t_train) or len(test.features) != len(t_test)
-        or not training.features.columns.equals(test.features.columns)
-        or not training.features.columns.is_unique or not len(training.features.columns)
-    ):
+    if len(test.features) != len(t_test):
         raise ValueError("Training and test features must have the same unique columns and match assignment")
-    numeric = training.features.select_dtypes(include=["number", "bool"]).columns.tolist()
-    categorical = [name for name in training.features.columns if name not in numeric]
-    transformer = make_feature_preprocessor(numeric, categorical)
     model_stream, policy_stream = np.random.SeedSequence([config.seed, 1]).spawn(2)
     model_seed = int(model_stream.generate_state(1)[0] % (2**31 - 1))
-    with threadpool_limits(limits=config.threads):
-        train_x = transformer.fit_transform(training.features)
-        test_x = transformer.transform(test.features)
-        train_e, test_e, propensity_source = _propensities(
-            train_x, t_train, test_x,
-            train_probability=training.randomized_propensity, test_probability=test.randomized_propensity,
-        )
-        predicted = fit_response_models(
-            train_x, t_train, y_train, test_x, binary=binary, seed=model_seed, threads=config.threads,
-        )
+    predicted, train_e, test_e, propensity_source = _fit_baseline_models(
+        training, test.features, t_train, y_train, binary=binary, model_seed=model_seed,
+        threads=config.threads, evaluation_probability=test.randomized_propensity,
+    )
 
     known_design = propensity_source == "known_randomization"
     clip = None if known_design else config.propensity_clip
     train_weights = inverse_probability_weights(t_train, train_e, clip=clip)
     test_weights = inverse_probability_weights(t_test, test_e, clip=clip)
-    training_ate = (
-        y_train[t_train == 1].mean() - y_train[t_train == 0].mean() if known_design
-        else hajek_ate(t_train, y_train, train_weights, binary=binary, confidence=config.confidence).value
+    training_ate = _training_ate(
+        t_train, y_train, train_weights, known=known_design, binary=binary, confidence=config.confidence,
     )
 
     n = len(t_test)

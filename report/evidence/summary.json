@@ -1,0 +1,2151 @@
+{
+  "synthetic_sources_sha256": {
+    "primary/manifest.json": "d2e32b6dc4227270513d26d8edcf55bfa33c166a06eb5275e33fcd78a574bff9",
+    "primary/results.json": "fd5817cdbab78677ba98d8865325db34f44400884c578de5098f32fa8940b54e",
+    "exploratory/manifest.json": "e98ea722691b438cda26ca8de557178484fc62f703e3d86dd1a7e2ac41f2bba7",
+    "exploratory/results.json": "79ef3dea954b503478e5ecc0d1cbdc1c3f5ed7182a4f8a624a15c129f5a09be2"
+  },
+  "primary": {
+    "protocol": {
+      "name": "primary",
+      "factor": "prespecified",
+      "dgp": {
+        "n_samples": 500,
+        "seed": 0,
+        "assignment": "randomized",
+        "outcome": "binary",
+        "effect": "nonlinear",
+        "effect_scale": 0.12,
+        "outcome_intercept": -2.2,
+        "noise_std": 1.0,
+        "randomized_propensity": 0.5,
+        "treatment_logit_intercept": 0.0,
+        "observed_confounding": 1.0,
+        "hidden_confounding": 0.0,
+        "deterministic_overlap_cutoff": null,
+        "n_irrelevant": 0
+      },
+      "validation_rows": 3000,
+      "test_rows": 10000,
+      "refits": 100,
+      "model": "lightgbm",
+      "learner": "t",
+      "refit_method": "bootstrap",
+      "budget_per_row": 0.2,
+      "max_fraction": 0.2,
+      "heterogeneous": false
+    },
+    "penalty_grid": [
+      0.0,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "lightgbm_settings": {
+      "n_estimators": 60,
+      "num_leaves": 15,
+      "min_child_samples": 15
+    },
+    "confidence": 0.95,
+    "practical_benchmark_per_1000": 1.0,
+    "successful_refits": 10000,
+    "selected_penalties": {
+      "0.0": 30,
+      "0.25": 19,
+      "0.5": 21,
+      "1.0": 21,
+      "2.0": 9
+    },
+    "practical_result": "unresolved",
+    "summary": {
+      "case": "primary",
+      "factor": "prespecified",
+      "train_rows": 500,
+      "budget_per_row": 0.2,
+      "paired": {
+        "replicates": 100,
+        "mean": -0.0009564635242985037,
+        "lower": -0.0012335233718017097,
+        "upper": -0.0006794036767952976
+      },
+      "mean_equal_count_delta": -0.0003100334429008424,
+      "coverage": 0.800581,
+      "width": 0.5285297152930301,
+      "weak_overlap_fraction": 0.0,
+      "policies": {
+        "point": {
+          "mean_value": 0.005213076737345058,
+          "lower_tail_p10": 0.0024997446082066005,
+          "mean_regret": 0.00856753228097728,
+          "mean_spend": 2000.0,
+          "mean_treated": 2000.0,
+          "mean_harmful": 534.68
+        },
+        "penalized": {
+          "mean_value": 0.0042566132130465555,
+          "lower_tail_p10": 0.0011733743529176253,
+          "mean_regret": 0.009523995805275784,
+          "mean_spend": 1674.52,
+          "mean_treated": 1674.52,
+          "mean_harmful": 457.55
+        },
+        "lower_quantile": {
+          "mean_value": 0.0018189231137999984,
+          "lower_tail_p10": 0.0001828632044912659,
+          "mean_regret": 0.01196168590452234,
+          "mean_spend": 518.5,
+          "mean_treated": 518.5,
+          "mean_harmful": 99.17
+        },
+        "oracle": {
+          "mean_value": 0.013780609018322338,
+          "lower_tail_p10": 0.013659811320020587,
+          "mean_regret": 0.0,
+          "mean_spend": 2000.0,
+          "mean_treated": 2000.0,
+          "mean_harmful": 0.0
+        }
+      }
+    }
+  },
+  "exploratory": {
+    "replicates": 144,
+    "seeds": [
+      812001,
+      812002,
+      812003,
+      812004,
+      812005,
+      812006,
+      812007,
+      812008
+    ],
+    "refit_level": 0.9,
+    "successful_refits": 1728,
+    "cases": [
+      {
+        "case": "reference",
+        "factor": "reference",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0013453580843594284,
+          "lower": -0.0031298755364129304,
+          "upper": 0.0004391593676940739
+        },
+        "mean_equal_count_delta": -0.00025435000781724444,
+        "coverage": 0.7145,
+        "width": 0.44708034726400087,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.005283558243633358,
+            "lower_tail_p10": 0.002801580457179592,
+            "mean_regret": 0.00844679431171632,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 25.5
+          },
+          "penalized": {
+            "mean_value": 0.003938200159273929,
+            "lower_tail_p10": 0.0016300317244035737,
+            "mean_regret": 0.00979215239607575,
+            "mean_spend": 81.875,
+            "mean_treated": 81.875,
+            "mean_harmful": 22.75
+          },
+          "lower_quantile": {
+            "mean_value": 0.0023968228526408545,
+            "lower_tail_p10": 0.00029555180359623764,
+            "mean_regret": 0.011333529702708824,
+            "mean_spend": 54.0,
+            "mean_treated": 54.0,
+            "mean_harmful": 17.0
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "observational",
+        "factor": "assignment",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0012447766980708797,
+          "lower": -0.0032014087488527894,
+          "upper": 0.00071185535271103
+        },
+        "mean_equal_count_delta": -0.0005664337541562448,
+        "coverage": 0.71875,
+        "width": 0.4459335326447259,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.005424418753156296,
+            "lower_tail_p10": 0.003120648252668506,
+            "mean_regret": 0.008305933802193384,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 26.0
+          },
+          "penalized": {
+            "mean_value": 0.004179642055085416,
+            "lower_tail_p10": 0.00031557074703795487,
+            "mean_regret": 0.009550710500264264,
+            "mean_spend": 89.5,
+            "mean_treated": 89.5,
+            "mean_harmful": 26.125
+          },
+          "lower_quantile": {
+            "mean_value": 0.00246474073953348,
+            "lower_tail_p10": -9.236875458915354e-05,
+            "mean_regret": 0.011265611815816201,
+            "mean_spend": 56.0,
+            "mean_treated": 56.0,
+            "mean_harmful": 17.25
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "weak_overlap",
+        "factor": "overlap",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0013781934643008454,
+          "lower": -0.0032904891849093567,
+          "upper": 0.0005341022563076657
+        },
+        "mean_equal_count_delta": -0.00027969378104415374,
+        "coverage": 0.69225,
+        "width": 0.4366761779803757,
+        "weak_overlap_fraction": 0.44425000000000003,
+        "policies": {
+          "point": {
+            "mean_value": 0.005875359498762542,
+            "lower_tail_p10": 0.003742809653910989,
+            "mean_regret": 0.007854993056587137,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 22.75
+          },
+          "penalized": {
+            "mean_value": 0.004497166034461696,
+            "lower_tail_p10": 0.001082983024151895,
+            "mean_regret": 0.009233186520887983,
+            "mean_spend": 80.625,
+            "mean_treated": 80.625,
+            "mean_harmful": 20.625
+          },
+          "lower_quantile": {
+            "mean_value": 0.00293447696434991,
+            "lower_tail_p10": -0.0008925349906129404,
+            "mean_regret": 0.01079587559099977,
+            "mean_spend": 78.0,
+            "mean_treated": 78.0,
+            "mean_harmful": 28.25
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "strong_observed_confounding",
+        "factor": "observed_confounding",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.002002419555305646,
+          "lower": -0.004196292515999061,
+          "upper": 0.00019145340538776878
+        },
+        "mean_equal_count_delta": -0.00025873743732669253,
+        "coverage": 0.70575,
+        "width": 0.4356947878926873,
+        "weak_overlap_fraction": 0.20275,
+        "policies": {
+          "point": {
+            "mean_value": 0.006011715812391257,
+            "lower_tail_p10": 0.0040087817250534195,
+            "mean_regret": 0.007718636742958423,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 23.625
+          },
+          "penalized": {
+            "mean_value": 0.0040092962570856105,
+            "lower_tail_p10": 0.0006809217934005028,
+            "mean_regret": 0.009721056298264068,
+            "mean_spend": 69.875,
+            "mean_treated": 69.875,
+            "mean_harmful": 17.625
+          },
+          "lower_quantile": {
+            "mean_value": 0.0028981109502891423,
+            "lower_tail_p10": -0.0005298138682681393,
+            "mean_regret": 0.010832241605060536,
+            "mean_spend": 71.75,
+            "mean_treated": 71.75,
+            "mean_harmful": 25.25
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "hidden_confounding",
+        "factor": "hidden_confounding",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -3.53207827034501e-05,
+          "lower": -0.00032126682303613025,
+          "upper": 0.00025062525762923005
+        },
+        "mean_equal_count_delta": 2.544407282223681e-05,
+        "coverage": 0.67425,
+        "width": 0.5254904684784079,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0057937467551966515,
+            "lower_tail_p10": 0.0033166643562925133,
+            "mean_regret": 0.007936605800153027,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 23.25
+          },
+          "penalized": {
+            "mean_value": 0.005758425972493202,
+            "lower_tail_p10": 0.002779849888406052,
+            "mean_regret": 0.007971926582856477,
+            "mean_spend": 98.875,
+            "mean_treated": 98.875,
+            "mean_harmful": 23.375
+          },
+          "lower_quantile": {
+            "mean_value": 0.004818610313864505,
+            "lower_tail_p10": 0.00044691831880839795,
+            "mean_regret": 0.008911742241485174,
+            "mean_spend": 90.0,
+            "mean_treated": 90.0,
+            "mean_harmful": 22.5
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "linear_effect",
+        "factor": "effect_shape",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0008280835862692457,
+          "lower": -0.001673445616852145,
+          "upper": 1.7278444313653706e-05
+        },
+        "mean_equal_count_delta": -9.753225120868836e-05,
+        "coverage": 0.69575,
+        "width": 0.43481352440723875,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.003428788577377195,
+            "lower_tail_p10": 0.0013699519358430772,
+            "mean_regret": 0.010863944994704396,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 33.625
+          },
+          "penalized": {
+            "mean_value": 0.0026007049911079497,
+            "lower_tail_p10": 0.0008534466062743489,
+            "mean_regret": 0.01169202858097364,
+            "mean_spend": 72.0,
+            "mean_treated": 72.0,
+            "mean_harmful": 24.375
+          },
+          "lower_quantile": {
+            "mean_value": 0.0020262657932495075,
+            "lower_tail_p10": -0.00033559355145599244,
+            "mean_regret": 0.012266467778832082,
+            "mean_spend": 48.875,
+            "mean_treated": 48.875,
+            "mean_harmful": 16.5
+          },
+          "oracle": {
+            "mean_value": 0.01429273357208159,
+            "lower_tail_p10": 0.013771599528728296,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "train_200",
+        "factor": "sample_size",
+        "train_rows": 200,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0018693440876612424,
+          "lower": -0.003963073130058099,
+          "upper": 0.00022438495473561435
+        },
+        "mean_equal_count_delta": -0.0007731278973224728,
+        "coverage": 0.763,
+        "width": 0.5319490454028466,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0057889254844951605,
+            "lower_tail_p10": 0.0011087368083085394,
+            "mean_regret": 0.007941427070854518,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 25.0
+          },
+          "penalized": {
+            "mean_value": 0.003919581396833918,
+            "lower_tail_p10": 0.0008028843617020537,
+            "mean_regret": 0.00981077115851576,
+            "mean_spend": 71.375,
+            "mean_treated": 71.375,
+            "mean_harmful": 19.75
+          },
+          "lower_quantile": {
+            "mean_value": 0.0034177271079145386,
+            "lower_tail_p10": 0.0005903084711195335,
+            "mean_regret": 0.010312625447435142,
+            "mean_spend": 54.625,
+            "mean_treated": 54.625,
+            "mean_harmful": 12.625
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "train_1000",
+        "factor": "sample_size",
+        "train_rows": 1000,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0025579029565569017,
+          "lower": -0.004557666598402711,
+          "upper": -0.0005581393147110919
+        },
+        "mean_equal_count_delta": -0.0009810950907804383,
+        "coverage": 0.72325,
+        "width": 0.4139399016142459,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.005462607648489979,
+            "lower_tail_p10": 0.003113993770092035,
+            "mean_regret": 0.0082677449068597,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 25.5
+          },
+          "penalized": {
+            "mean_value": 0.002904704691933077,
+            "lower_tail_p10": 0.00046811112915755304,
+            "mean_regret": 0.010825647863416603,
+            "mean_spend": 71.25,
+            "mean_treated": 71.25,
+            "mean_harmful": 23.0
+          },
+          "lower_quantile": {
+            "mean_value": 0.0020607224166735855,
+            "lower_tail_p10": -0.0003969783212530422,
+            "mean_regret": 0.011669630138676093,
+            "mean_spend": 49.75,
+            "mean_treated": 49.75,
+            "mean_harmful": 15.875
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "rare_events",
+        "factor": "rare_outcomes",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.00018507454858066036,
+          "lower": -0.00047928883092903724,
+          "upper": 0.00010913973376771652
+        },
+        "mean_equal_count_delta": -6.279057785680458e-05,
+        "coverage": 0.344,
+        "width": 0.11285709303153971,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0007195112121961643,
+            "lower_tail_p10": 0.00036811201411368,
+            "mean_regret": 0.002713076926641255,
+            "mean_spend": 95.0,
+            "mean_treated": 95.0,
+            "mean_harmful": 36.125
+          },
+          "penalized": {
+            "mean_value": 0.000534436663615504,
+            "lower_tail_p10": -7.133304754910218e-05,
+            "mean_regret": 0.002898151475221916,
+            "mean_spend": 82.875,
+            "mean_treated": 82.875,
+            "mean_harmful": 33.125
+          },
+          "lower_quantile": {
+            "mean_value": 0.0002686360309626558,
+            "lower_tail_p10": -4.158813492005425e-05,
+            "mean_regret": 0.003163952107874764,
+            "mean_spend": 34.75,
+            "mean_treated": 34.75,
+            "mean_harmful": 12.75
+          },
+          "oracle": {
+            "mean_value": 0.0034325881388374197,
+            "lower_tail_p10": 0.003339615706221593,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "low_treated_share",
+        "factor": "imbalance",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0012978127206310823,
+          "lower": -0.0029105364790189825,
+          "upper": 0.00031491103775681804
+        },
+        "mean_equal_count_delta": -0.0004056777832209088,
+        "coverage": 0.7264999999999999,
+        "width": 0.45697503229342085,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0043830453539755974,
+            "lower_tail_p10": 0.001053048184618758,
+            "mean_regret": 0.009347307201374083,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 30.75
+          },
+          "penalized": {
+            "mean_value": 0.0030852326333445147,
+            "lower_tail_p10": -0.0003940710128508747,
+            "mean_regret": 0.010645119922005165,
+            "mean_spend": 81.875,
+            "mean_treated": 81.875,
+            "mean_harmful": 27.125
+          },
+          "lower_quantile": {
+            "mean_value": 0.0023123467545024855,
+            "lower_tail_p10": -8.704766542039748e-05,
+            "mean_regret": 0.011418005800847194,
+            "mean_spend": 59.5,
+            "mean_treated": 59.5,
+            "mean_harmful": 20.25
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "linear_model",
+        "factor": "base_model",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0020369758786929074,
+          "lower": -0.004150395690344059,
+          "upper": 7.644393295824434e-05
+        },
+        "mean_equal_count_delta": -0.0005837115206135262,
+        "coverage": 0.68275,
+        "width": 0.1929324604683732,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.006799606357307249,
+            "lower_tail_p10": 0.0008265897002072309,
+            "mean_regret": 0.00693074619804243,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 17.5
+          },
+          "penalized": {
+            "mean_value": 0.004762630478614341,
+            "lower_tail_p10": -0.00016878788268338162,
+            "mean_regret": 0.008967722076735338,
+            "mean_spend": 72.375,
+            "mean_treated": 72.375,
+            "mean_harmful": 13.875
+          },
+          "lower_quantile": {
+            "mean_value": 0.0031488140453300095,
+            "lower_tail_p10": -0.0012480439239514805,
+            "mean_regret": 0.01058153851001967,
+            "mean_spend": 56.375,
+            "mean_treated": 56.375,
+            "mean_harmful": 14.875
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "forest_model",
+        "factor": "base_model",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0011778548811850233,
+          "lower": -0.0028235043051934956,
+          "upper": 0.00046779454282344884
+        },
+        "mean_equal_count_delta": -0.00015066689697875796,
+        "coverage": 0.75425,
+        "width": 0.23750555105750148,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0060686688317746,
+            "lower_tail_p10": 0.002166408965710298,
+            "mean_regret": 0.00766168372357508,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 23.75
+          },
+          "penalized": {
+            "mean_value": 0.004890813950589577,
+            "lower_tail_p10": 0.001737014798751251,
+            "mean_regret": 0.008839538604760102,
+            "mean_spend": 73.5,
+            "mean_treated": 73.5,
+            "mean_harmful": 15.625
+          },
+          "lower_quantile": {
+            "mean_value": 0.0034075531937767896,
+            "lower_tail_p10": 0.00018508175005356464,
+            "mean_regret": 0.01032279936157289,
+            "mean_spend": 55.125,
+            "mean_treated": 55.125,
+            "mean_harmful": 13.75
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "x_learner",
+        "factor": "learner",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0020758754837383107,
+          "lower": -0.003828705677667097,
+          "upper": -0.00032304528980952457
+        },
+        "mean_equal_count_delta": -0.0007979593383024197,
+        "coverage": 0.7929999999999999,
+        "width": 0.3874711517318866,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.005013842389311031,
+            "lower_tail_p10": 0.0020338546485607835,
+            "mean_regret": 0.008716510166038648,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 28.375
+          },
+          "penalized": {
+            "mean_value": 0.00293796690557272,
+            "lower_tail_p10": 0.0011436464172191545,
+            "mean_regret": 0.01079238564977696,
+            "mean_spend": 71.875,
+            "mean_treated": 71.875,
+            "mean_harmful": 24.375
+          },
+          "lower_quantile": {
+            "mean_value": 0.0027227532804663442,
+            "lower_tail_p10": 0.0009751459141363972,
+            "mean_regret": 0.011007599274883335,
+            "mean_spend": 53.75,
+            "mean_treated": 53.75,
+            "mean_harmful": 15.375
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "subsample",
+        "factor": "uncertainty_method",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0011901219978373034,
+          "lower": -0.003005730631279751,
+          "upper": 0.0006254866356051442
+        },
+        "mean_equal_count_delta": -0.00018179052999310608,
+        "coverage": 0.5952500000000001,
+        "width": 0.3297289363344125,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.005283558243633358,
+            "lower_tail_p10": 0.002801580457179592,
+            "mean_regret": 0.00844679431171632,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 25.5
+          },
+          "penalized": {
+            "mean_value": 0.004093436245796054,
+            "lower_tail_p10": 0.0024981408254871095,
+            "mean_regret": 0.009636916309553625,
+            "mean_spend": 86.25,
+            "mean_treated": 86.25,
+            "mean_harmful": 24.625
+          },
+          "lower_quantile": {
+            "mean_value": 0.003241812717066469,
+            "lower_tail_p10": 0.0011704521621287236,
+            "mean_regret": 0.010488539838283212,
+            "mean_spend": 74.125,
+            "mean_treated": 74.125,
+            "mean_harmful": 24.25
+          },
+          "oracle": {
+            "mean_value": 0.013730352555349679,
+            "lower_tail_p10": 0.013358462824886373,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "budget_10",
+        "factor": "budget",
+        "train_rows": 500,
+        "budget_per_row": 0.1,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0005599366547602385,
+          "lower": -0.0011734061144530526,
+          "upper": 5.353280493257569e-05
+        },
+        "mean_equal_count_delta": -0.00029910416550484606,
+        "coverage": 0.7145,
+        "width": 0.44708034726400087,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0028547603471064968,
+            "lower_tail_p10": 0.0010249214260626698,
+            "mean_regret": 0.00502823143557417,
+            "mean_spend": 50.0,
+            "mean_treated": 50.0,
+            "mean_harmful": 11.875
+          },
+          "penalized": {
+            "mean_value": 0.002294823692346258,
+            "lower_tail_p10": 0.0006374686854417825,
+            "mean_regret": 0.005588168090334408,
+            "mean_spend": 41.75,
+            "mean_treated": 41.75,
+            "mean_harmful": 10.25
+          },
+          "lower_quantile": {
+            "mean_value": 0.0024705770276567812,
+            "lower_tail_p10": 0.001110680314095795,
+            "mean_regret": 0.0054124147550238845,
+            "mean_spend": 37.125,
+            "mean_treated": 37.125,
+            "mean_harmful": 7.875
+          },
+          "oracle": {
+            "mean_value": 0.007882991782680666,
+            "lower_tail_p10": 0.00772986009529923,
+            "mean_regret": 0.0,
+            "mean_spend": 50.0,
+            "mean_treated": 50.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "budget_35",
+        "factor": "budget",
+        "train_rows": 500,
+        "budget_per_row": 0.35,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.002976397867337997,
+          "lower": -0.005333972077859647,
+          "upper": -0.0006188236568163467
+        },
+        "mean_equal_count_delta": -0.00090020764124539,
+        "coverage": 0.7145,
+        "width": 0.44708034726400087,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.006438952153704182,
+            "lower_tail_p10": 0.002613026366345819,
+            "mean_regret": 0.013264410934597032,
+            "mean_spend": 173.375,
+            "mean_treated": 173.375,
+            "mean_harmful": 57.875
+          },
+          "penalized": {
+            "mean_value": 0.0034625542863661847,
+            "lower_tail_p10": 0.001170561983595644,
+            "mean_regret": 0.016240808801935028,
+            "mean_spend": 113.0,
+            "mean_treated": 113.0,
+            "mean_harmful": 40.125
+          },
+          "lower_quantile": {
+            "mean_value": 0.002175199090274144,
+            "lower_tail_p10": -7.303325253173794e-05,
+            "mean_regret": 0.017528163998027074,
+            "mean_spend": 57.25,
+            "mean_treated": 57.25,
+            "mean_harmful": 19.5
+          },
+          "oracle": {
+            "mean_value": 0.019703363088301215,
+            "lower_tail_p10": 0.0190940454190757,
+            "mean_regret": 0.0,
+            "mean_spend": 175.0,
+            "mean_treated": 175.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "heterogeneous_costs",
+        "factor": "cost_heterogeneity",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0013224913845643056,
+          "lower": -0.003063600774661097,
+          "upper": 0.00041861800553248565
+        },
+        "mean_equal_count_delta": null,
+        "coverage": 0.7145,
+        "width": 0.44708034726400087,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.0047360668482820285,
+            "lower_tail_p10": 0.0021032424414486224,
+            "mean_regret": 0.008170303253062509,
+            "mean_spend": 98.25,
+            "mean_treated": 97.375,
+            "mean_harmful": 25.5
+          },
+          "penalized": {
+            "mean_value": 0.0034135754637177234,
+            "lower_tail_p10": 0.0016300317244035737,
+            "mean_regret": 0.009492794637626815,
+            "mean_spend": 76.5,
+            "mean_treated": 75.875,
+            "mean_harmful": 21.125
+          },
+          "lower_quantile": {
+            "mean_value": 0.0023571771089336336,
+            "lower_tail_p10": 0.00029555180359623764,
+            "mean_regret": 0.010549192992410902,
+            "mean_spend": 56.5,
+            "mean_treated": 53.125,
+            "mean_harmful": 16.75
+          },
+          "oracle": {
+            "mean_value": 0.012906370101344537,
+            "lower_tail_p10": 0.012712845734392774,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      },
+      {
+        "case": "rare_high_benefit",
+        "factor": "underrepresented_segment",
+        "train_rows": 500,
+        "budget_per_row": 0.2,
+        "paired": {
+          "replicates": 8,
+          "mean": -0.0040801638855375785,
+          "lower": -0.008532153567675393,
+          "upper": 0.0003718257966002364
+        },
+        "mean_equal_count_delta": 4.036559696717247e-05,
+        "coverage": 0.69975,
+        "width": 0.46094367919976975,
+        "weak_overlap_fraction": 0.0,
+        "policies": {
+          "point": {
+            "mean_value": 0.011581182675632367,
+            "lower_tail_p10": 0.007536531081609314,
+            "mean_regret": 0.01592555171684762,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 23.25
+          },
+          "penalized": {
+            "mean_value": 0.007501018790094787,
+            "lower_tail_p10": 0.004209080641164133,
+            "mean_regret": 0.020005715602385198,
+            "mean_spend": 73.0,
+            "mean_treated": 73.0,
+            "mean_harmful": 19.375
+          },
+          "lower_quantile": {
+            "mean_value": 0.006652804165670349,
+            "lower_tail_p10": 0.002867006893048107,
+            "mean_regret": 0.020853930226809633,
+            "mean_spend": 64.0,
+            "mean_treated": 64.0,
+            "mean_harmful": 18.375
+          },
+          "oracle": {
+            "mean_value": 0.027506734392479984,
+            "lower_tail_p10": 0.02503470227006447,
+            "mean_regret": 0.0,
+            "mean_spend": 100.0,
+            "mean_treated": 100.0,
+            "mean_harmful": 0.0
+          }
+        }
+      }
+    ],
+    "diagnostic_replicate": {
+      "case": "weak_overlap",
+      "seed": 812001
+    },
+    "high_benefit_segment": {
+      "train_rows": 203,
+      "train_treated": 101,
+      "test_rows": 229,
+      "selected": {
+        "point": 93,
+        "penalized": 60,
+        "lower_quantile": 56,
+        "oracle": 229
+      }
+    }
+  },
+  "public": {
+    "report_sha256": "e1ad8b7add81277449012de64968649445293d63f6ede85e7a1ea04748e6a5c1",
+    "outcomes": [
+      {
+        "dataset": "hillstrom",
+        "outcome": "visit",
+        "scope": "verified_full_release",
+        "input_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+        "viewer_windows": [],
+        "sample_rows": 3000,
+        "test_rows": 600,
+        "test_outcome_mean": 0.13833333333333334,
+        "selected_penalty": 0.0,
+        "successful_refits": 16,
+        "policies": {
+          "point": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.010551932288704066,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.011896603351450208,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.013083257693150174,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "penalized": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.010551932288704066,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.011896603351450208,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.013083257693150174,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 287.97349635736686,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "lower_quantile": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.004579820762763642,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.004583002561353522,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.004268498326625888,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": -0.005972111525940421,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.007313600790096686,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.008814759366524288,
+                    "interval": null
+                  },
+                  "policy_ess": 289.35823072545776,
+                  "reference_ess": 287.97349635736686,
+                  "status": "estimated"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "dataset": "hillstrom",
+        "outcome": "conversion",
+        "scope": "verified_full_release",
+        "input_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+        "viewer_windows": [],
+        "sample_rows": 3000,
+        "test_rows": 600,
+        "test_outcome_mean": 0.006666666666666667,
+        "selected_penalty": 0.25,
+        "successful_refits": 16,
+        "policies": {
+          "point": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0037331922338133434,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0035262946028125582,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0035631307622727387,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 301.10098367989883,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "penalized": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0037331922338133434,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.003776973501734127,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.004167713231399531,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.00025067889892156896,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0006045824691267918,
+                    "interval": null
+                  },
+                  "policy_ess": 291.09432619902947,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "lower_quantile": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0069330504070968055,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.006308309740232039,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.006383590292660853,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.003199858173283462,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.00278201513741948,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.002820459530388115,
+                    "interval": null
+                  },
+                  "policy_ess": 310.782397198285,
+                  "reference_ess": 301.10098367989883,
+                  "status": "estimated"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "dataset": "hillstrom",
+        "outcome": "spend",
+        "scope": "verified_full_release",
+        "input_sha256": "0e5893329d8b93cefecc571777672028290ab69865718020c78c7284f291aece",
+        "viewer_windows": [],
+        "sample_rows": 3000,
+        "test_rows": 600,
+        "test_outcome_mean": 0.42536666666666667,
+        "selected_penalty": 2.0,
+        "successful_refits": 16,
+        "policies": {
+          "point": {
+            "treated": 120,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.29831939140402425,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.2731846057519291,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.2402692562195994,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 303.06388495522185,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "penalized": {
+            "treated": 6,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0025755452758202124,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0002967129427263915,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": -0.29831939140402425,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.2706090604761089,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.239972543276873,
+                    "interval": null
+                  },
+                  "policy_ess": 285.33846514314615,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "lower_quantile": {
+            "treated": 28,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.008637823364100572,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.025985554984768146,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 287.33046595757685,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": -0.29831939140402425,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.28182242911602967,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.26625481120436756,
+                    "interval": null
+                  },
+                  "policy_ess": 295.0707152318756,
+                  "reference_ess": 303.06388495522185,
+                  "status": "estimated"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "dataset": "criteo",
+        "outcome": "visit",
+        "scope": "release_preview",
+        "input_sha256": "f067af5efd4483a84604053eb3851c36942845ddd1a2312120b6b2421ebe58f8",
+        "viewer_windows": [
+          [
+            698929,
+            100
+          ],
+          [
+            2096888,
+            100
+          ],
+          [
+            3494848,
+            100
+          ],
+          [
+            4892807,
+            100
+          ],
+          [
+            6290766,
+            100
+          ],
+          [
+            7688725,
+            100
+          ],
+          [
+            9086684,
+            100
+          ],
+          [
+            10484644,
+            100
+          ],
+          [
+            11882603,
+            100
+          ],
+          [
+            13280562,
+            100
+          ]
+        ],
+        "sample_rows": 1000,
+        "test_rows": 200,
+        "test_outcome_mean": 0.05,
+        "selected_penalty": 1.0,
+        "successful_refits": 16,
+        "policies": {
+          "point": {
+            "treated": 40,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.02141717845742581,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.01950115604104729,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.020264543433211834,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.38271185844143,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "penalized": {
+            "treated": 6,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.012372628634068588,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.011471564375776719,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.003241894222463576,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": -0.009044549823357225,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.00802959166527057,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.017022649210748256,
+                    "interval": null
+                  },
+                  "policy_ess": 41.275275048427496,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "lower_quantile": {
+            "treated": 3,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.006690040742785733,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.006350854172839777,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.005354061924963902,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": -0.01472713771464008,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": -0.013150301868207512,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -0.014910481508247928,
+                    "interval": null
+                  },
+                  "policy_ess": 39.94276773638906,
+                  "reference_ess": 47.38271185844143,
+                  "status": "estimated"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "dataset": "criteo",
+        "outcome": "conversion",
+        "scope": "release_preview",
+        "input_sha256": "f067af5efd4483a84604053eb3851c36942845ddd1a2312120b6b2421ebe58f8",
+        "viewer_windows": [
+          [
+            698929,
+            100
+          ],
+          [
+            2096888,
+            100
+          ],
+          [
+            3494848,
+            100
+          ],
+          [
+            4892807,
+            100
+          ],
+          [
+            6290766,
+            100
+          ],
+          [
+            7688725,
+            100
+          ],
+          [
+            9086684,
+            100
+          ],
+          [
+            10484644,
+            100
+          ],
+          [
+            11882603,
+            100
+          ],
+          [
+            13280562,
+            100
+          ]
+        ],
+        "sample_rows": 1000,
+        "test_rows": 200,
+        "test_outcome_mean": 0.0,
+        "selected_penalty": 2.0,
+        "successful_refits": 16,
+        "policies": {
+          "point": {
+            "treated": 40,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -5.979716986028967e-07,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 47.58766549829975,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "penalized": {
+            "treated": 2,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": -2.6238464589997437e-07,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 3.3558705270292247e-07,
+                    "interval": null
+                  },
+                  "policy_ess": 39.51309861149942,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                }
+              }
+            }
+          },
+          "lower_quantile": {
+            "treated": 0,
+            "contrasts": {
+              "no_treatment": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 38.6831840224865,
+                  "status": "estimated"
+                }
+              },
+              "point": {
+                "ipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "snipw": {
+                  "estimate": {
+                    "value": 0.0,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                },
+                "dr": {
+                  "estimate": {
+                    "value": 5.979716986028967e-07,
+                    "interval": null
+                  },
+                  "policy_ess": 38.6831840224865,
+                  "reference_ess": 47.58766549829975,
+                  "status": "estimated"
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "exports_sha256": {
+    "ablation.csv": "a35e1ecf04c821433adeba9114af028f50eaf612e5edb1cd76fd537ba04261b8",
+    "diagnostics.pdf": "106742461a68450e7c5013ec06d37b012f764d3dec66fde47702bea054669f7c",
+    "policy-sensitivity.pdf": "efcbe972d333b80bbc72b3459beedd7ddcbbe7c1640902ffe1abdc5635f236d7"
+  }
+}

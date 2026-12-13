@@ -1,6 +1,6 @@
 # Milestones and acceptance criteria
 
-M0–M3 are complete. M4 is next. See [Progress](PROGRESS.md) for verification. Each implementation milestone completes with unit and analytical checks, a small integration run where applicable, and an updated progress entry with exact commands and observed results.
+M0–M11 are complete. See [Progress](PROGRESS.md) for verification and the [research report](report/README.md) for the final deliverable.
 
 | Milestone | Acceptance criteria |
 | --- | --- |

@@ -27,6 +27,7 @@ Each unit has a signed effect surface $\delta(X)=\texttt{effect\_scale}\cdot h(X
 | Linear | $0.6X_0+0.4X_1$ |
 | Nonlinear | $0.55\sin(\pi X_0)+0.30X_1X_2+0.15(G-1)$ |
 | Sparse | $X_0\mathbf{1}\{G=2,\,X_2>0.5\}$ |
+| Rare high benefit | $1$ when $G=2$ and $X_1>0.7$, and $0.4$ times the nonlinear shape elsewhere |
 
 For continuous outcomes define $Y(t)=b(X)+\gamma U+t\delta(X)+\epsilon$, where $\epsilon\sim N(0,\texttt{noise\_std}^2)$ independently of assignment. The conditional potential outcome means given $X$ are $b(X)$ and $b(X)+\delta(X)$.
 
@@ -50,6 +51,7 @@ Use a distinct sample seed for each independent dataset. Separate RNG streams co
 | Constant benefit or harm | effect="constant", effect_scale=0.2 or -0.2 |
 | Signed linear effects | effect="linear" |
 | Sparse effects | effect="sparse" |
+| Underrepresented high-benefit segment | effect="rare_high", effect_scale=0.30 |
 | Strong observed confounding and weak overlap | assignment="observational", observed_confounding=7.0 |
 | Strict support violation | assignment="observational", deterministic_overlap_cutoff=0.6 |
 | Hidden confounding | assignment="observational", hidden_confounding=1.5 |

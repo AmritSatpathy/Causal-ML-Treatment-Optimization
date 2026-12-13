@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 from lightgbm import LGBMClassifier, LGBMRegressor
 from sklearn.base import BaseEstimator
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import make_pipeline
@@ -44,6 +45,27 @@ def make_response_model(family: ModelFamily, *, binary: bool, seed: int, threads
             deterministic=True, force_col_wise=True, verbosity=-1,
         )
     raise ValueError(f"Unknown model family: {family}")
+
+
+def fit_mean_model(
+    design: pd.DataFrame, outcome: FloatArray | BinaryArray, family: ModelFamily, *,
+    binary: bool, seed: int, threads: int,
+) -> BaseEstimator:
+    """Fit a conditional mean, using the observed class for one-class binary samples."""
+    model = (
+        DummyClassifier(strategy="most_frequent")
+        if binary and np.unique(outcome).size == 1
+        else make_response_model(family, binary=binary, seed=seed, threads=threads)
+    )
+    return model.fit(design, outcome)
+
+
+def predict_mean(model: BaseEstimator, design: pd.DataFrame, *, binary: bool) -> FloatArray:
+    """Return the model mean or its class-1 probability."""
+    if not binary:
+        return model.predict(design)
+    positive = np.flatnonzero(model.classes_ == 1)
+    return model.predict_proba(design)[:, positive[0]] if len(positive) else np.zeros(len(design))
 
 
 def fit_response_models(

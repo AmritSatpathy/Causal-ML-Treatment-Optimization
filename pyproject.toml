@@ -8,22 +8,29 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "econml==0.16.0",
     "lightgbm>=4.6",
     "matplotlib>=3.9",
     "numpy>=2.0",
     "pandas>=2.2.3",
-    "scikit-learn>=1.6",
-    "scipy>=1.14",
+    "scikit-learn>=1.6,<1.7",
+    "scipy>=1.14,<1.18",
     "threadpoolctl>=3.5",
 ]
 
 [project.scripts]
+causal-allocate = "causal_ml_treatment_optimization.experiments.allocation:main"
 causal-baselines = "causal_ml_treatment_optimization.experiments.baselines:main"
+causal-evaluate = "causal_ml_treatment_optimization.experiments.effects:main"
 causal-data = "causal_ml_treatment_optimization.data.cli:main"
 causal-metalearners = "causal_ml_treatment_optimization.experiments.metalearners:main"
+causal-orthogonal = "causal_ml_treatment_optimization.experiments.orthogonal:main"
+causal-uncertainty = "causal_ml_treatment_optimization.experiments.uncertainty:main"
+causal-policy = "causal_ml_treatment_optimization.experiments.uncertainty_policy:main"
+causal-study = "causal_ml_treatment_optimization.experiments.sensitivity:main"
 
 [dependency-groups]
-dev = ["pytest>=8.3"]
+dev = ["pytest>=8.3", "scikit-uplift==0.7.0"]
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]
