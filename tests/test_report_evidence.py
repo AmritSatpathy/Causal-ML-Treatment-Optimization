@@ -103,7 +103,7 @@ def test_primary_and_public_report_tables_match_evidence() -> None:
 
 
 def test_report_local_links_resolve_without_generated_study_outputs() -> None:
-    for doc in (REPORT / "README.md", REPORT / "REPRODUCE.md"):
+    for doc in (REPORT.parent / "README.md", REPORT / "README.md"):
         for target in re.findall(r"\]\(([^\s()]+)\)", doc.read_text()):
             if not target.startswith(("https://", "http://", "#")):
                 assert (doc.parent / target.split("#")[0]).is_file(), f"Unresolved link in {doc.name}: {target}"
